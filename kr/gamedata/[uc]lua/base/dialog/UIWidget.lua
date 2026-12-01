@@ -1,3 +1,6 @@
-pr6ºøoìä.W¶vµÖnpø°fÃ1ó<.x:ôy+Ûq‚îsc£¸•˜vÍÇ×µžô-îš¥›ñboÖ«–êU“(šrj×‡­ÈYÀ·mL¢ÛQŒkÊÃ¼	ù£Š8¦î±ZåÚä_k²S©­lÕ*8Dº±Ð=BX
- 9	/8i/zKvˆ¿§m~ßMÉ+î±ÔX°Sª`ŽDE>bÇ‡™Ë€»Ü°“¶¦‡à›J|†e#¬´+LÐïPFXfÔö…úd
-=Š¬ËºòË\Ÿ¢y\;Óþ>è¡
+
+
+UIWidget = Class("UIWidget", UIBase);
+
+function UIWidget:OnViewModelUpdate(data)
+end

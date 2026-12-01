@@ -1,2 +1,4 @@
-ŸcØH~YV¤
-z™Â™?)Ÿ* ¼Ex*²ßİ´ÂP×\vñ)8º–>[À¯¤!$Ü%„ÿLSš3};İb/Lİ"{˜ÁÀ°È]ñóìÉ‰ì`MçËÉ`ô#íyÚ’áçĞŠô~¼\ÉÕŒ{Tî7Ç]nY¥rö4¾”3?'?>(,W.zKvˆ¿§m~ßMÉ+îEŸªHl|©W†ÛUÖî¯‰ò—bÙ_#=¾÷5¨f¹Îéû0„qĞB²ZË*Œ~Qøòö¢»8õzÃ«0"Aù¾‚OEº$qKÉZ{ïŒ©HàÊ…^«c0ÔBÃ‘Eú
+WardrobeBrandImage = Class("WardrobeBrandImage", UIWidget);
+
+function WardrobeBrandImage:Render(Img)
+end

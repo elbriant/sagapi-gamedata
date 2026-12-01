@@ -1,3 +1,17 @@
-‰ÛñÄE¬çoÖ-#'ÿHŒhq×ãXª›¡•€Wòúh9ŠùˆlŞ¥Bğ;ŞôXAk»Û\³
-Ö”™ı¯\ØÙ	út"öºÖò÷—V†tR“¢9À°›}:ctv`—s‚ËiÁ?0m©Öw¤/êdwÈIÑŠÁ²,3cr¤ÅÌäÍ
-mB!91>@9<%+Gw~LzKvˆ¿§m~ßMÉ+î<`ÜRl†½²‚0ÎŞ¯«ŒöøËeE™1½ZîF<}n‘8E8Œaø³næÛËE‰´>?ÜÿpK@£P¾øûƒ9N¹²éU¾$²oA|)xlReÎ.L„÷a@Vİêy%×XÈ"UŸ²³·9€®§ô½ÒYòü1u–Bc*qdÎüC¬ÒSÕç<óíğ­¶›ƒc«¥//tÊŸßûXÙKì”£HÎ>¶ÚŸ¯­'Ân/-…Dz×Â*wû,9ê{&å«Õÿ†úƒË'eR÷RO2ò\;&±½P§·2 NG¶¿ôÂ}g!r×$wÌ†d²À‚¡ËÏ5xœ·A:ñZ½Aã¶Ñ§;ôŞûü°»9é,€¶µWùÙã=WÑmUŸo@7hø¦ƒ|wÂ+
+
+string.split = function(s, p)
+  local rt = { }
+  string.gsub(s, '[^' .. p .. ']+', function(w) table.insert(rt, w) end)
+  return rt
+end
+
+string.formatWithThousand = function(num)
+  return CS.Torappu.FormatUtil.FormatNumWithThousand(num);
+end
+
+
+
+
+string.isNullOrEmpty = function(str)
+  return str == nil or str == ""
+end
