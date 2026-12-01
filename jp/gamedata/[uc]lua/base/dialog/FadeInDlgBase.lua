@@ -1,3 +1,18 @@
-M•íÐ2Ñ×n/ÀýËGH)j*R²m­EF>ZCòŸ4R;ƒ¶X–Ê)èä)qâ>Öc6ãk¹~v,Zº
-0(êwÃî`ø€ü‹A÷÷7Ñš×PàÐq_µ…*è­I•BÙi’=‚.eT-L‡Ú?¸÷%ùKÝNL0ó¸üG¦5ƒÎÊf3)&>>+-(1Vw~LzKvˆ¿§m~ßMÉ+î6.ÂzÑJåVj÷xThQE°6)X^‰î8±hm¼Tz>›LFØì·W%y<Û¥pÂëk’Œ8òQ8°UM
-Kþ}gÈ(Å^é<-:Åc)þ¥V™ |$_Ó{{$"’¿-WÞ%=ˆnò\"f¢¨“qAÐ„¡9­ŒÑ‹‰¼=ì?c¦·6,+¯˜6GÉ¦KRÞjL0C3Æ«N·æ¥0¸&’¬6+ë’jeƒ²MzËIÑz—p¼ñW	Õ±3ßn%8ño}JÀ3-„ØS„1ÐÁ×èFÒÚé´7ä´__[ÑˆÆRDÖæ#ìJ\ôn0ÌØGÒT“t9Áã*7¡¦(,P›‰n`žjW‡Urè‚Pp¼]]1AÔXÞH®Ÿ2$ƒŒ°•ðQØ³‡ä{©¸=Å8h|ío{Éõ×#Cü¯¦ã·¨¾ÚÆXVÕ#6S“x¶?6;î–´BÔ®xþ"¡AVì:ÏõÒoÚrh‚¼Â˜žƒß'ÜœªÉ-v"ÕV¢?§øšÝ#¢¶Ö#°ÚFyõgÚ?óº–„ŠJÀ@l_åR*¶¡¹S;Ý‰Ž_!@^šÆûAø¼q0¾%Š4ëRÃ«CÅ'5dòˆì¯ÀÀs×QYàR™5®M{ý¾e4¯øÏRTá ƒ ÏPŸþ™v[ ËY¬ànÍu"°ºµƒ1íÚÀëÚâkhQïØ%†Mqð¯üC%„þ["¨Dnš
+FadeInDlgBase = Class("FadeInDlgBase", UIPanel);
+FadeInDlgBase.FADE_DURATION = 23
+FadeInDlgBase.onFadeIn = false
+
+function FadeInDlgBase:StartFadeIn()
+  self.current_duration = 0
+  self._timer = self:Interval(0.01, self.FADE_DURATION + 1, self.OnFadeIn);
+  self._rootCanvas.alpha = 0
+  FadeInDlgBase.onFadeIn = true
+end
+
+function FadeInDlgBase:OnFadeIn()
+  self._rootCanvas.alpha = self.current_duration / self.FADE_DURATION
+  if (self.current_duration >= self.FADE_DURATION) then
+    FadeInDlgBase.onFadeIn = false
+  end
+  self.current_duration = self.current_duration + 1
+end

@@ -1,3 +1,11 @@
-~#Ğæ¨,UdF!iÚM›€°Òk­$@lhRuøbÜ4] ²yµs]:½‚À|O÷I#¡Õ­ˆí„Zv¯ÉáU‹)ÔÁAß©6şSyL=´s;´DF>^<pÍ4Ò.oÎbÎüz›Ô£‰€y³_	'WÏH¼R·|.ÆÌVfv<c;BXG/3j,6F%-"zKvˆ¿§m~ßMÉ+î”0Î¥ID=9D/4içhIĞÚ3c¾·
-9\fïçæÆ±@Šx>ß³‘ç„")7ûG%!á;ò¨ËXòÀªt5\Ø›N±ä>¾ù§¯ŞT—lSÍ :ÉÎ/Y6å¡“¿O<iÿêıfşš‰È¥86o8Ú$EÛ4f³ˆ"	Ö•åt|ù›ï³Ñö1p£Ñ>ş‹%QÃ[ s=İvç·U7&M0ç¶K”‰œa_gZÆèƒ±nª35|;õU
-eu=
+
+
+
+local ReturnNewsStoneRewardView = Class("ReturnNewsStoneRewardView", UIPanel);
+
+
+function ReturnNewsStoneRewardView:Render(total)
+  self._textTotal.text = tostring(total);
+end
+
+return ReturnNewsStoneRewardView;

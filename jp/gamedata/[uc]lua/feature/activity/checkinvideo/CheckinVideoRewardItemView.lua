@@ -1,1 +1,15 @@
-áw;xèÅ<ÚqÌ°öºÆìì¥='¡è4qïIÍUûa 	‚½ªäÆİ“4k½óä&¹Š”€¸ÏÓˆïJšÛÜÚ› H}SÃ÷ÿ¤fP„øÛ"Á›‘ŞPî¤ö¬;Ië……/LÄ´÷ƒÍ@âñŸc¼‚¯­Ş$=."p+=+_$cQzKvˆ¿§m~ßMÉ+îìMğ_|´:h¢”/î€5L€†»(è<÷FK5Ó]™üi»6 RgÃ´«˜ú÷ÑĞaÖ¯’aÔën/Ÿ…Ñ£h$1ùŞ69-*í×’m‰òv•&4l„à‡z$WÈ¸}ªnÏÎ´¬D°š~„Qàü–9·êËXr‘…%¶—Êtµs©bq|›h¾úºêùpe^w_${Û0÷rÙ‚¨QşDz{?ÎìÖõ¸†Ê[F£˜aæoG8xéĞİn‰eè4{”äş¯V&æ’‚E«^¡dí¶F8ÎJí>î`bÍ;­fv·â•:	æLÙ¤P—¾Ô¾3ËPÔkfF]Ån÷(¯Úú|Î÷$>¼HX–X¦s£DL…H¼&H‡ÖÍÖ®ÅXA‹i#Øî«V:¢yÕûº%YáçÇ¯L…Suù{
+local luaUtils = CS.Torappu.Lua.Util;
+
+
+
+local CheckinVideoRewardItemView = Class("CheckinVideoRewardItemView", UIWidget);
+
+
+function CheckinVideoRewardItemView:Render(hasReceived)
+  if hasReceived == nil then
+    return;
+  end
+  luaUtils.SetActiveIfNecessary(self._panelReceived, hasReceived);
+end
+
+return CheckinVideoRewardItemView;
