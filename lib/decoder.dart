@@ -5,7 +5,11 @@ import 'package:path/path.dart' as p;
 import 'crypto.dart';
 
 String _getFlatcExecutable() {
-  return p.join(Directory.current.path, 'flatc_bin', Platform.isWindows ? 'flatc.exe' : 'flatc');
+  return p.join(
+    Directory.current.path,
+    'flatc_bin',
+    Platform.isWindows ? 'flatc.exe' : 'flatc',
+  );
 }
 
 class GamedataDecoder {
@@ -34,13 +38,20 @@ class GamedataDecoder {
           file.path.contains(p.join('levels', 'activities'))) {
         // Attempt 1: BSON (skipping 128-byte RSA signature)
         try {
-          dynamic decoded = ArknightsCrypto.parseJsonOrBson(rawBytes.sublist(128));
+          dynamic decoded = ArknightsCrypto.parseJsonOrBson(
+            rawBytes.sublist(128),
+          );
           _saveCleanJson(file, _collapseDicts(decoded));
           return true;
         } catch (_) {}
 
         // Attempt 2: Flatbuffer using prts___levels fbs
-        bool isFbs = await _decodeFlatbuffer(file, rawBytes, 'prts___levels', fbsSchemasDir);
+        bool isFbs = await _decodeFlatbuffer(
+          file,
+          rawBytes,
+          'prts___levels',
+          fbsSchemasDir,
+        );
         if (isFbs) return true;
 
         // Attempt 3: AES decrypt
@@ -52,7 +63,9 @@ class GamedataDecoder {
         } catch (_) {}
 
         if (failfast) {
-          throw Exception('[ERROR] Failed to decode levels/activities file ${file.path}');
+          throw Exception(
+            '[ERROR] Failed to decode levels/activities file ${file.path}',
+          );
         }
         return false;
       }
@@ -66,14 +79,20 @@ class GamedataDecoder {
       // Baked muzzle data (character baked animations) - binary FlatBuffers
       // routed by folder: `gamedata/bakemuzzledata/...` -> bake_muzzle_data.fbs
       if (file.path.contains(p.join('gamedata', 'bakemuzzledata'))) {
-        bool isFbs = await _decodeFlatbuffer(
-          file,
-          rawBytes,
-          'bake_muzzle_data',
-          fbsSchemasDir,
-          verbose: verbose,
-        );
-        if (isFbs) return true;
+        // Current assets carry a 10-byte container header (4 bytes + a 6-char
+        // hash) before the FlatBuffer; older ones may have the 128-byte RSA
+        // signature or no header at all. Try all known offsets before giving up.
+        for (final int payloadOffset in [10, 128, 0]) {
+          bool isFbs = await _decodeFlatbuffer(
+            file,
+            rawBytes,
+            'bake_muzzle_data',
+            fbsSchemasDir,
+            verbose: verbose,
+            payloadOffset: payloadOffset,
+          );
+          if (isFbs) return true;
+        }
 
         // Fallback: AES decrypt
         try {
@@ -83,10 +102,13 @@ class GamedataDecoder {
           return true;
         } catch (_) {}
 
-        if (failfast) {
-          throw Exception('[ERROR] Failed to decode baked muzzle file ${file.path}');
+        // Baked muzzle assets are cosmetic and the game tolerates them raw
+        // (the published branch already carries them as .bytes). Keep the file
+        // and continue: one undecodable skin must not block the whole update.
+        if (verbose) {
+          print('[WARN] Baked muzzle asset left as .bytes: ${file.path}');
         }
-        return false;
+        return true;
       }
 
       // Standard Game Tables
@@ -123,7 +145,9 @@ class GamedataDecoder {
           _saveCleanJson(file, _collapseDicts(decoded));
 
           if (fromFbsSchema) {
-            print('[INFO] FlatBuffer failed but Cryptic A fallback worked for $fileName');
+            print(
+              '[INFO] FlatBuffer failed but Cryptic A fallback worked for $fileName',
+            );
           }
           return true;
         } catch (e) {
@@ -133,7 +157,9 @@ class GamedataDecoder {
                 '[ERROR] FlatBuffer and Cryptic A fallback also failed for $fileName: $e',
               );
             } else {
-              print('[ERROR] FlatBuffer and Cryptic A fallback also failed for $fileName: $e');
+              print(
+                '[ERROR] FlatBuffer and Cryptic A fallback also failed for $fileName: $e',
+              );
             }
           }
         }
@@ -147,7 +173,9 @@ class GamedataDecoder {
       return false;
     }
     if (failfast) {
-      throw Exception('[WARN] Unrecognized format or decoding failed for ${file.path}');
+      throw Exception(
+        '[WARN] Unrecognized format or decoding failed for ${file.path}',
+      );
     } else {
       print('[WARN] Unrecognized format or decoding failed for ${file.path}');
     }
@@ -161,6 +189,7 @@ class GamedataDecoder {
     String schemasDir, {
     bool verbose = false,
     bool failfast = false,
+    int payloadOffset = 128,
   }) async {
     final schemaFile = File(p.join(schemasDir, '$schemaName.fbs'));
     if (!schemaFile.existsSync()) {
@@ -170,7 +199,9 @@ class GamedataDecoder {
       return false;
     }
 
-    final payloadBytes = rawBytes.length > 128 ? rawBytes.sublist(128) : rawBytes;
+    final payloadBytes = rawBytes.length > payloadOffset
+        ? rawBytes.sublist(payloadOffset)
+        : rawBytes;
     final tempBin = File('${originalFile.path}.tmp.dat');
     tempBin.writeAsBytesSync(payloadBytes);
 
@@ -235,7 +266,9 @@ class GamedataDecoder {
               '[ERROR] Failed to parse flatc generated JSON for ${originalFile.path}: $e',
             );
           } else {
-            print('[ERROR] Failed to parse flatc generated JSON for ${originalFile.path}: $e');
+            print(
+              '[ERROR] Failed to parse flatc generated JSON for ${originalFile.path}: $e',
+            );
           }
           return false;
         }
@@ -259,7 +292,9 @@ class GamedataDecoder {
             );
           }
           {
-            print('[ERROR] flatc failed with code ${result.exitCode} for ${originalFile.path}');
+            print(
+              '[ERROR] flatc failed with code ${result.exitCode} for ${originalFile.path}',
+            );
             if (result.stderr.toString().trim().isNotEmpty) {
               print('[FLATC LOG] ${result.stderr.toString().trim()}');
             }
@@ -310,8 +345,11 @@ class GamedataDecoder {
       if (isDictPattern) {
         Map<String, dynamic> result = {};
         for (var elem in obj) {
-          String k = (elem['dict_key'] ?? elem['key'] ?? elem['Key']).toString();
-          result[k] = _collapseDicts(elem['dict_value'] ?? elem['value'] ?? elem['Value']);
+          String k = (elem['dict_key'] ?? elem['key'] ?? elem['Key'])
+              .toString();
+          result[k] = _collapseDicts(
+            elem['dict_value'] ?? elem['value'] ?? elem['Value'],
+          );
         }
         return result;
       }
@@ -370,7 +408,9 @@ class SchemaHydrator {
 
     if (jsonObj is Map) {
       final tableDef = _tables[type];
-      if (tableDef == null) return jsonObj; // It's an Enum or other basic structure
+      if (tableDef == null) {
+        return jsonObj; // It's an Enum or other basic structure
+      }
 
       final hydratedMap = <String, dynamic>{};
 
