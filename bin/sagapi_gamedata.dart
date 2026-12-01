@@ -43,10 +43,14 @@ Future<void> _processChunkInIsolate(
         throw Exception('[ERROR] Failed to decode ${file.path}');
       }
     } else if (failfast) {
-      throw Exception('[ERROR] Decode input disappeared before processing: ${file.path}');
+      throw Exception(
+        '[ERROR] Decode input disappeared before processing: ${file.path}',
+      );
     }
   }
-  print('[ISO-${payload.isolateId}] Process completed: $successCount files decoded successfully.');
+  print(
+    '[ISO-${payload.isolateId}] Process completed: $successCount files decoded successfully.',
+  );
 }
 
 /// Moves the content of 'dyn/' to the server root and copies hot_update_list.json
@@ -95,7 +99,11 @@ void _mergeDirectories(Directory source, Directory destination) {
 
 ArgParser buildParser() {
   return ArgParser()
-    ..addOption('server', allowed: ['all', 'cn', 'en', 'jp', 'kr', 'tw'], defaultsTo: 'all')
+    ..addOption(
+      'server',
+      allowed: ['all', 'cn', 'en', 'jp', 'kr', 'tw'],
+      defaultsTo: 'all',
+    )
     ..addOption('bundles-path', defaultsTo: './gamedata_tmp_bundles')
     ..addOption('out-path', defaultsTo: './gamedata_final')
     ..addFlag('verbose', abbr: 'v', defaultsTo: false)
@@ -147,7 +155,10 @@ void main(List<String> arguments) async {
   for (String server in serversToProcess) {
     print('\n--- Processing Server: ${server.toUpperCase()} ---');
 
-    final networkInfo = await ArknightsNetwork.fetchAssetBaseUrl(server, failfast: failfast);
+    final networkInfo = await ArknightsNetwork.fetchAssetBaseUrl(
+      server,
+      failfast: failfast,
+    );
     if (networkInfo == null) continue;
 
     final updateList = await GamedataDownloader.updateServerData(
@@ -209,7 +220,11 @@ void main(List<String> arguments) async {
               final payload = DecodeTaskPayload(chunks[i], schemasDir, i);
               isolateTasks.add(
                 Isolate.run(
-                  () => _processChunkInIsolate(payload, verbose: verbose, failfast: failfast),
+                  () => _processChunkInIsolate(
+                    payload,
+                    verbose: verbose,
+                    failfast: failfast,
+                  ),
                 ),
               );
             }
@@ -222,12 +237,35 @@ void main(List<String> arguments) async {
           // Restructure directories post-extraction and decoding
           _restructureOutput(server, outputRoot, bundlesRoot);
 
-          print('[OK] All data from ${server.toUpperCase()} has been processed.');
+          // Lua TextAssets keep their `.lua` extension, so the `.bytes`
+          // decoder never sees them. Decrypt them in place now that the tree
+          // is in its final location.
+          final luaResult = GamedataDecoder.decryptLuaFiles(
+            Directory(p.join(outputRoot, server)),
+            verbose: verbose,
+          );
+          if (luaResult.failed > 0) {
+            print(
+              '[WARN] Lua scripts decrypted: ${luaResult.decoded}, '
+              'failed: ${luaResult.failed}',
+            );
+          } else {
+            print('[INFO] Lua scripts decrypted: ${luaResult.decoded}');
+          }
 
-          GamedataDownloader.updateHotUpdateJson(localDirectory: outputRoot, serverName: server);
+          print(
+            '[OK] All data from ${server.toUpperCase()} has been processed.',
+          );
+
+          GamedataDownloader.updateHotUpdateJson(
+            localDirectory: outputRoot,
+            serverName: server,
+          );
         }
       } else {
-        print('[SKIP] No schemas available for ${server.toUpperCase()}; skipping server.');
+        print(
+          '[SKIP] No schemas available for ${server.toUpperCase()}; skipping server.',
+        );
       }
     }
   }

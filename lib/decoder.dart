@@ -370,6 +370,73 @@ class GamedataDecoder {
     }
     return obj;
   }
+
+  /// Decrypts the game's Lua TextAssets in place.
+  ///
+  /// The Unity extractor restores the original `.lua` extension (not
+  /// `.lua.bytes`), so these files never reach the branch at the top of
+  /// [processFile]. They use the same Cryptic A token as the tables; decrypt
+  /// them after extraction so the published files are readable Lua source.
+  static ({int decoded, int failed}) decryptLuaFiles(
+    Directory root, {
+    bool verbose = false,
+  }) {
+    if (!root.existsSync()) return (decoded: 0, failed: 0);
+
+    int decoded = 0;
+    int failed = 0;
+
+    for (final file in root.listSync(recursive: true).whereType<File>()) {
+      if (!file.path.endsWith('.lua')) continue;
+
+      final rawBytes = file.readAsBytesSync();
+
+      // The branch may already carry readable source from a previous update;
+      // leave it untouched instead of trying to decrypt plaintext again.
+      if (_looksLikeLuaSource(rawBytes)) {
+        decoded++;
+        continue;
+      }
+
+      Uint8List? plain;
+      try {
+        plain = ArknightsCrypto.decryptCrypticA(rawBytes);
+      } catch (_) {}
+      if (plain == null) {
+        // Lua data tables can be encrypted without the 128-byte signature.
+        try {
+          plain = ArknightsCrypto.decryptCrypticA(rawBytes, hasRsaSign: false);
+        } catch (_) {}
+      }
+
+      if (plain == null || !_looksLikeLuaSource(plain)) {
+        failed++;
+        if (verbose) {
+          print('[WARN] Could not decrypt Lua script: ${file.path}');
+        }
+        continue;
+      }
+
+      file.writeAsBytesSync(plain);
+      decoded++;
+    }
+
+    return (decoded: decoded, failed: failed);
+  }
+
+  /// Validates a decrypted payload before overwriting the original file.
+  /// UTF-8 ensures the AES padding/IV were right; the Lua markers keep a
+  /// wrong key/offset from replacing a script with binary garbage.
+  static bool _looksLikeLuaSource(Uint8List bytes) {
+    if (bytes.isEmpty) return false;
+    try {
+      final text = utf8.decode(bytes);
+      const markers = ['function', 'local', 'require', 'return', '=', '--'];
+      return markers.any(text.contains);
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class SchemaHydrator {
