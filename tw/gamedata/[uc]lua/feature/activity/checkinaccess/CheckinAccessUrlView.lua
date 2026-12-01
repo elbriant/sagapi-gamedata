@@ -1,6 +1,23 @@
-ˆëš…¢žJIrôo¢ß`íô\uLwp¥‹£ºûgAª¤¾¶ú9x‚¾`Úrªñ7ùTù!<÷5|Qümýà ›…º\û=]ñÿ"/òuX¶­gjiÚOÑD­þ/T³l1eS7hÞ1ÓXûšõÉƒï…b[+5a,$=."p+=+_$cQzKvˆ¿§m~ßMÉ+îìMð_|´:h¢”/î€5LMÖ•Ýbåé´£Z¿6žÕ5Ö¥çbÞÒ•':
-ï’&ÕùüæRƒãqu|»tkZÕ›"¡’øa» nV9UÀ¾Þ9_8Üé-¨–#éj¨î9¤ªÜã•çš0[z‚í@Ò¯Òå•iQ'S;zD¥}õkãµ(T‘`9`×ÄÈ^/¬|?òäÝu[OšŠ©Ð˜%ðEõáz¾Ü¦Bƒ˜í¼WmµúŠ·×7”Ö3†Wwï^L´¿¥¼¦«âï
-j&Òä“DA¾-Ù\tÎ—˜²ù¾\¸ÐljÜ§ô
-Î!ˆ!¬V
-°‡J”ÄÈÄHlßhè:ŠœãZÒ,™ž7"Ræ¥åò|”X¿ª¾À—‹s‘Uyä+(¨_Àö:8Üÿ¢|*å‚£{
-§lÓï$t~&Î£F´Õ™ÇUôÈ4RZÏÁiZ’°rs’cN¡ÐÁu´ÑÊžK°cÊ‘ªÝD”Ý³²µŒYëŽÂÒ¨ÓÆØ$,&Ø—˜M´{¾÷vy»¤…›×`ÛîÚ¯ý²hw/Xækp!ÏPm¨%ôf‰˜Œ®Ç±ÿŠà3Ù	Ùæý³ƒ_´š­[iÆè6
+local luaUtils = CS.Torappu.Lua.Util;
+
+
+
+
+
+local CheckinAccessUrlView = Class("CheckinAccessUrlView", UIPanel);
+
+
+function CheckinAccessUrlView:OnViewModelUpdate(data)
+  if data == nil then
+    return;
+  end
+  self:SetVisible(data.showUrlBtn);
+  if not data.showUrlBtn then
+    return;
+  end
+  self._textDesc.text = data.urlBtnDesc;
+  self._imgBkg.color = data.btnColor;
+  luaUtils.SetActiveIfNecessary(self._panelTrackPoint, data.showTrackPoint);
+end
+
+return CheckinAccessUrlView;

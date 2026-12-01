@@ -1,2 +1,15 @@
-T£„}œÑñ?ÖK==±¿žx|I†°¹JPØPUƒTÈ¸}Â.§õä¶Èù‡žMOm¥¼m>>†Ï¬†jË„mÃQÛ$yI·Àù1ÿó´÷'&¹ôgCÄ3DR_¯$ÀÂ4F Sƒ~¼³ÖÌÞŠ¼ÁÈÈªêQ]Sê>"!<,$* %jcfzKvˆ¿§m~ßMÉ+î£ìûPš%CmK‚;ÖÚN—0Ãû)¤KU¬Ü`Ò´âöŒ§Ã]~G#²(ƒ”p^rfâ,nÏ8M0S¯£ÓŸçdÐ(|ªº¡,sŽ6hösÒ?ó
-%Ð—½[³»ü/wä¨m'^óžô›ÔYÕÛ ¸¿+–Îõž%WþÊê^¬@â‹uÿ“6hßüÏéþÃâ~âß,À¹<ÛƒYøØQWñÌKDu)£Æå¤Ï´ÞcN¸­Õ¿ó@[)©@˜ ÿ{ž]ÓHþ«éªÆ0³%è´Ð‡0ª8'¨ˆšhc
+GlobalConfig = 
+{
+  CUR_FUNC_VER = "V074",
+}
+
+
+local meta = 
+{
+  __index = GlobalConfig,
+  __newindex = function()
+    assert(false, 'GlobalConfig is readonly\n');
+  end
+}
+GlobalConfig = {};
+setmetatable(GlobalConfig, meta);
