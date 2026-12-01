@@ -1,2 +1,19 @@
-mcR<Nˆô]-3(<uöa}1yÚ@?ñ@|ä°Èå<é[2&Ö1æİÿÕziıiÃëJ×}öyRÙıÎKİW-ìµéáïXnEá]é©‹ûd)æ/8İ°k3ºÜ¦»Ñqjºeµ{q®¸ªÇXig)äYæ¢uöÔ7#©€@B>" <O#?=bwIzKvˆ¿§m~ßMÉ+îwâ=4N»¡X…ITN>vJ¥¿.ñ‹İ#ú1oTQªmøÛÿ”YT0"BÕúWıÚş“ĞJŒÓ$Oõ"i'=EFçb¶x¦ÆşVèê˜êì øÇAÉŸC=,ğï8·‡¼ïzÃ…CŠWƒ\’òP¦lnBàg!½¿´üJÁãêY3°a‹h|_I*L±l¾Ôb§­"–iùcNP†Gï•&ûz<X€$yñ]ÀNXo+aãWŠ<O¬OIÕGšTF6T9İ‚†yO…ßzÄB†U8|ùSüTµÁÌy}}ÛÖÏÿ+Z,/Áƒ1.P{ùe$8ÕL+>p@'Ö•€¡ı—p\†k5§MYF¬0¸ˆÌ,ÿ0/ş-6¤Ğ£%ûsR‡>rÊÖ»2¼š9ĞRzÍ5hiË¸…ºwÊ/ñã§ªfùÉcå,FSª¨ë¾²Ğ¤5XÌ_Á„7¨©|Œƒéx´½—.²
-¤5+Áìûsù¦`à¦?k¿Û'~7¨•?­+^[- {æö~å¢´>|~,++‚Ÿôû€¥ãNºèùùí0ÊPı,4ÏbÜ^!n`üMoEİyÖWI0ÕçÖhš0x=f½Íp?ƒŞf9N†²õÕ]ğNÁñczpVVdò	ù”@Õ0àxŠÎ½|0|r•eyÁÿöï5ƒÈ¢’/oé¨¨Ş´»æ}ÒTè‚Òê¹òúJ¢É§WÍdÖ®ŒMğy’‹P³©4ˆÅ8Æ€Ä—_«f.¨¯q®µü
+
+local list = 
+{
+  
+  "HotFixes/TestStubHotfixer",
+  "HotFixes/SandboxV3CatchedAnimalManagerHotfixer",
+  "HotFixes/VSandBoxFurnitureEntityHotfixer",
+  "HotFixes/ReturnConstructMaterialProcessorHolderHotfixer",
+  "HotFixes/SandboxV3BasementDetailStateHotfixer",
+  "HotFixes/SandboxV3BuildSaveManagerHotfixer",
+  "HotFixes/ConvexHullHotfixer",
+  "HotFixes/Act24sideQuestStateHotfixer",
+  "HotFixes/RebuildCharacterOnTileInRangeHotfixer",
+  "HotFixes/RebuildCharacterOnRandomTileHotfixer",
+  "HotFixes/UICharacterTabGroupAddtionHotfixer",
+  "HotFixes/SandboxV3BattleSaveManagerHotfixer",
+};
+
+return list;

@@ -1,4 +1,14 @@
-T_+t^€‚ä‹RlúHş|ŒAµuÌAğ'Ü‹ú¬%éŒ·éäš4Õ´²ÇOBè³"ÿ¶ĞHkÄë¾&NÏl	o^‚³au)æv-˜ıŠ
-W'£õ¡
-ŒÜa‚ş`Ğ­½Œ¼×¯Ãßs}Cæ—1NGl¿qîq{$=."p+=+_$cQzKvˆ¿§m~ßMÉ+îìMğ_|´:h¢”/î€5LrÏ~>ÃÖÎ?gø*„)YÌFåÑp¼›î‘…ğÀR™¡Ìû±Àùæ
-iY);ØÙH6C²c±5xÇJ4ö@Zn*óš/ I%ßò«åc<ÿûW#é”ìŒ´Åõ7U,Ze¨çü´éÖô&!ÑwC—Ñ9‹Gpôô´Ö©S_•^gÅŸƒ^Ìâ÷|Uòı>Ğì‘ò}_"ŞxßşõXmGœuÙ%s ÑùÃùñ’hr¯ytğÎô ^‹NaÙT£±ûÿ×jx†hyşkqA}cƒÌN0:Tâ	 Dä™ùı‰]”×¯Ü¶xÔãr]€cóÒíó÷¶¦ iWœ*iÉ`,şTŞ"BlÏd×3"{êğ¦øaîÑW;üÜ$AVøùY“í•ısç…f Š¡Á’÷ÏÓ%g‘?zrª0'Lô0ºú„gáÆÀ8Ş×Kà7· ‹Àµ×ÚÍ©"ıs…W\Ã¹Âı£¥%§N{¹h~dçQÅ
+local luaUtils = CS.Torappu.Lua.Util;
+
+
+
+
+local Act5funBattleFinishUserItem = Class("Act5funBattleFinishUserItem", UIWidget)
+
+function Act5funBattleFinishUserItem:Render(hubPath, userItemModel)
+  self._imgIcon.sprite = self:LoadSpriteFromAutoPackHub(hubPath, userItemModel.iconId)
+  self._txtName.text = userItemModel.nameStr
+  self._txtWinningStreak.text = userItemModel.winningStreakStr
+end
+
+return Act5funBattleFinishUserItem

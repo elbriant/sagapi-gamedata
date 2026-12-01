@@ -1,1 +1,8 @@
-uURaë›±/Ó:èÄt\4h›bt:^†<LĞ(ùQâXøİ&#Ê¦HÇÌÑY`•¦’,ÔH<À1ïËzùT‡ªi4ÀñòÇ:¢<A=Ö¶í W†ÉÇ¹“GÃ9dÏ'c²R!4l»`¾:Òévyo¬6Äw§ «˜á‡Ã»ßŸÉ©B>" <O:/?=P#*zKvˆ¿§m~ßMÉ+î}„”Éº–‚T’³zd†+ğª¾Æ?Bsoaû‹?;î’‰÷¦ş<Ù&ÁDú~*îN¤i¶à¨_ªÄvôo‚cáëáÁŞ·*¢ˆOb³¥±½J•İÍÚ˜¸>é‘Á…õßì!eOT+pîÑ%Œ7 Gß}sø°xÿ·xö0çìàé—T+Iğ•şç-n”VV¿eV,b‰6¯ùîï•‚ªJ—i"¥ºÉ
+
+local TestAction = BattleMgr.me:DefineAction("TestAction", "test")
+
+
+function TestAction:OnExecute(blackboard, sourceType, snapshot)
+  print('test lua action')
+  return true
+end
